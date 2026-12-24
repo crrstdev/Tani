@@ -1,0 +1,11 @@
+.next/
+.git/
+.gitignore
+node_modules/
+*.log
+.DS_Store
+coverage/
+.env
+.env.local
+.env.development
+.env.production
