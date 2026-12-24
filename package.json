@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
-    "build": "NODE_ENV=production next build && node -e \"const fs=require('fs'); if(fs.existsSync('.next/standalone')){fs.cpSync('public','.next/standalone/public',{recursive:true}); fs.cpSync('.next/static','.next/standalone/.next/static',{recursive:true});}\"",
-    "start": "HOSTNAME=0.0.0.0 PORT=${PORT:-3000} node .next/standalone/server.js",
+    "build": "NODE_ENV=production next build && node -e \"const fs=require('fs'); if(fs.existsSync('.next/standalone')){fs.cpSync('public','.next/standalone/public',{recursive:true,force:true}); fs.cpSync('.next/static','.next/standalone/.next/static',{recursive:true,force:true});}\"",
+    "start": "node scripts/start.mjs",
     "lint": "eslint .",
     "clean": "next clean"
   },
