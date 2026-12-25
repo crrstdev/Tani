@@ -2,557 +2,533 @@ import type { Locale } from '@/lib/i18n';
 
 export interface ArticleSection {
   heading: string;
-  subheading?: string;
   paragraphs: string[];
+  subheadings?: {
+    title: string;
+    paragraphs: string[];
+  }[];
   bullets?: string[];
 }
 
-export interface BilingualArticleLocaleContent {
+export interface LocalizedArticleContent {
   slug: string;
+  title: string;
   metaTitle: string;
   metaDescription: string;
-  title: string;
-  category: string;
-  dateLabel: string;
-  readTime: string;
   excerpt: string;
   imageAlt: string;
+  category: string;
   sections: ArticleSection[];
 }
 
-export interface BlogArticleRecord {
+export interface BlogArticle {
   id: string;
-  image: string;
+  imageBase: string;
   publishedAt: string;
-  updatedAt: string;
-  idContent: BilingualArticleLocaleContent;
-  enContent: BilingualArticleLocaleContent;
+  updatedAt?: string;
+  readMinutes: number;
+  idContent: LocalizedArticleContent;
+  enContent: LocalizedArticleContent;
 }
 
-export const BLOG_ARTICLES: BlogArticleRecord[] = [
+export const BLOG_ARTICLES: BlogArticle[] = [
   {
-    id: 'art-1',
-    image: '/images/rice-bowls.jpg',
-    publishedAt: '2026-11-12',
-    updatedAt: '2026-12-18',
+    id: 'cara-memilih-beras-medium',
+    imageBase: '/images/beras-medium-malang',
+    publishedAt: '2026-12-19',
+    updatedAt: '2026-12-25',
+    readMinutes: 4,
     idContent: {
-      slug: 'tips-memilih-beras-berkualitas-untuk-keluarga',
-      metaTitle: 'Tips Memilih Beras Berkualitas untuk Keluarga | TaniBeras',
+      slug: 'cara-memilih-beras-medium-berkualitas',
+      title: 'Cara Memilih Beras Medium Berkualitas untuk Kebutuhan Harian',
+      metaTitle: 'Cara Memilih Beras Medium Berkualitas | TaniBeras',
       metaDescription:
-        'Panduan praktis mengenali ciri beras berkualitas, bebas pemutih, beraroma segar alami, dan berbutir utuh untuk kebutuhan makan harian keluarga di Malang.',
-      title: 'Tips Memilih Beras Berkualitas untuk Keluarga',
-      category: 'Panduan Konsumen',
-      dateLabel: '12 November 2026',
-      readTime: '5 menit baca',
+        'Panduan praktis memilih beras medium yang bersih, kering, dan segar untuk konsumsi keluarga di Malang tanpa salah pilih.',
       excerpt:
-        'Kenali ciri fisik bulir beras yang bersih tanpa pemutih, aroma segar alami, kadar air ideal, dan tekstur nasi sesuai selera keluarga.',
-      imageAlt: 'Pilihan bulir beras putih bersih dan alami dalam mangkuk keramik untuk keluarga',
+        'Ketahui tanda sederhana beras medium yang bersih, kering, dan layak untuk kebutuhan masak rumah tangga sehari-hari.',
+      imageAlt: 'Beras medium bersih dalam mangkuk keramik untuk panduan memilih kualitas beras',
+      category: 'Panduan Memilih Beras',
       sections: [
         {
-          heading: 'Mengapa Memilih Beras Berkualitas Itu Penting?',
+          heading: 'Kenali Ciri Fisik Beras Medium yang Baik',
           paragraphs: [
-            'Beras adalah bahan pangan utama di hampir setiap meja makan keluarga Indonesia. Kualitas beras yang Anda pilih memengaruhi rasa nasi, daya tahan nasi setelah matang, hingga keamanan konsumsi jangka panjang bagi seluruh anggota keluarga.',
-            'Di wilayah Malang Raya, pilihan toko beras dan supplier beras sangat beragam. Memahami ciri fisik beras yang baik membantu Anda mendapatkan beras berkualitas Malang dengan harga yang sepadan.',
-          ],
-        },
-        {
-          heading: 'Ciri Fisik Beras Bersih dan Bebas Pemutih',
-          subheading: 'Perhatikan Warna, Aroma, dan Tekstur Permukaan',
-          paragraphs: [
-            'Banyak konsumen mengira beras paling putih seperti kapur adalah beras terbaik. Padahal, beras alami tanpa bahan pemutih umumnya berwarna putih sedikit bening atau kekuningan lembut.',
+            'Beras medium adalah pilihan yang paling umum digunakan rumah tangga di Indonesia karena harganya lebih terjangkau dibandingkan beras kelas khusus namun tetap cocok untuk masakan harian.',
+            'Dalam kelas medium, sedikit variasi ukuran butir atau butir patah ringan adalah hal yang wajar. Yang paling penting adalah kebersihan, kesegaran aroma, dan kondisi beras yang tetap kering.',
           ],
           bullets: [
-            'Aroma segar alami: wangi khas padi baru, tidak apek, tengik, atau berbau bahan kimia tajam.',
-            'Permukaan tidak licin: saat digenggam, butir beras tidak terasa berminyak atau meninggalkan serbuk putih pekat di telapak tangan.',
-            'Tingkat keutuhan butir tinggi: persentase menir (beras patah) rendah membuat nasi matang merata dan tidak mudah lembek.',
-            'Bebas kotoran dan gabah: beras hasil sortasi rapi minim kerikil, sekam, maupun butir hitam.',
+            'Aroma segar ringan khas padi, tidak berbau apek, tengik, atau menyengat.',
+            'Bebas dari kerikil, sisa sekam berlebih, serbuk putih yang terlalu pekat, maupun kutu.',
+            'Butir terasa kering saat digenggam dan tidak meninggalkan rasa lembap di tangan.',
+            'Kemasan karung atau kantong masih utuh, tidak sobek, dan disimpan di tempat kering.',
           ],
         },
         {
-          heading: 'Menyesuaikan Tekstur Nasi dengan Kebiasaan Keluarga',
+          heading: 'Langkah Pemeriksaan Sebelum Membeli',
           paragraphs: [
-            'Jika keluarga menyukai nasi lembut dan agak lengket untuk lauk rumahan, varian Beras Super I dan Super II menjadi pilihan nyaman. Untuk konsumsi harian yang lebih hemat atau menu seperti nasi goreng, Beras Medium I dan Medium II memberikan tekstur seimbang.',
-            'Sebelum membeli dalam jumlah besar, Anda selalu dapat melihat katalog beras TaniBeras dan menanyakan rekomendasi tekstur sesuai kebutuhan keluarga melalui WhatsApp.',
+            'Saat membeli beras di toko beras Malang maupun memesan lewat WhatsApp, Anda dapat memastikan beberapa hal penting sebelum beras diantar ke rumah.',
+          ],
+          subheadings: [
+            {
+              title: '1. Periksa Kebersihan dan Kesegaran Stok',
+              paragraphs: [
+                'Tanyakan apakah stok beras yang tersedia merupakan stok kering yang baru dan disimpan jauh dari kelembapan. Beras yang disimpan terlalu lama di area lembap berisiko menimbulkan bau apek.',
+              ],
+            },
+            {
+              title: '2. Sesuaikan Takaran dengan Konsumsi Keluarga',
+              paragraphs: [
+                'Untuk keluarga kecil, membeli dalam kemasan yang cukup untuk dua hingga empat minggu membantu menjaga aroma nasi tetap segar dan memudahkan penyimpanan di dapur.',
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'Cara Mendapatkan Informasi Beras Medium di Malang',
+          paragraphs: [
+            'TaniBeras berfokus menyediakan Beras Medium untuk wilayah Kota Malang dan Kabupaten Malang. Anda dapat mengecek estimasi harga di halaman Harga Beras lalu mengonfirmasi ketersediaan stok terbaru secara langsung melalui WhatsApp.',
           ],
         },
       ],
     },
     enContent: {
-      slug: 'tips-choosing-quality-rice-for-family',
-      metaTitle: 'Tips for Choosing Quality Rice for Your Family | TaniBeras',
+      slug: 'how-to-choose-quality-medium-rice',
+      title: 'How to Choose Quality Medium Rice for Everyday Meals',
+      metaTitle: 'How to Choose Quality Medium Rice | TaniBeras',
       metaDescription:
-        'A practical guide to identifying clean, bleach-free rice with fresh natural aroma, ideal moisture, and the right cooked texture for families in Malang.',
-      title: 'Tips for Choosing Quality Rice for Your Family',
-      category: 'Buyer Guide',
-      dateLabel: 'November 12, 2026',
-      readTime: '5 min read',
+        'A practical checklist for picking clean, dry, fresh medium rice for everyday household cooking in Malang, Indonesia.',
       excerpt:
-        'Learn how to spot clean bleach-free grains, fresh paddy aroma, ideal moisture levels, and the right rice texture for daily family meals.',
-      imageAlt: 'Clean natural white rice grains displayed in ceramic bowls for family meals',
+        'Learn simple physical checks to evaluate clean, dry medium rice suitable for daily family meals.',
+      imageAlt: 'Clean raw medium rice grains in a ceramic bowl showing grain texture',
+      category: 'Buying Guide',
       sections: [
         {
-          heading: 'Why Rice Quality Matters for Daily Meals',
+          heading: 'What to Look for in Everyday Medium Rice',
           paragraphs: [
-            'Rice sits at the center of almost every Indonesian family meal. Selecting clean, well-milled grains directly affects taste, fluffiness, how long cooked rice stays fresh, and overall peace of mind.',
-            'Whether you shop for a household kitchen or small eatery in Malang, knowing a few simple grain checks helps you compare value beyond price alone.',
-          ],
-        },
-        {
-          heading: 'Visual Signs of Clean, Bleach-Free Rice',
-          subheading: 'Check Color, Aroma, and Surface Feel',
-          paragraphs: [
-            'Chalky bright white grains are not automatically higher quality. Naturally milled rice typically looks slightly translucent or softly ivory without artificial sheen.',
+            'Medium rice is the most widely used choice for daily Indonesian cooking because it balances value and practicality.',
+            'Light variation in grain size or minor breakage is normal for medium grade rice. Focus instead on natural aroma, cleanliness, and dryness.',
           ],
           bullets: [
-            'Fresh natural aroma: subtle scent of clean paddy without musty, sour, or harsh chemical odors.',
-            'Dry, non-greasy surface: grains should not feel oily or coat your palm with heavy white powder.',
-            'Low broken-grain ratio: whole kernels cook evenly and keep a pleasant bite without turning mushy.',
-            'Clean sorting: minimal husks, dust, pebbles, or discolored kernels.',
+            'A light, fresh natural grain scent with no musty or sharp odor.',
+            'Free from small stones, heavy husk residue, clumps, or visible insects.',
+            'Dry texture in hand without dampness or heavy sticky powder.',
+            'Clean, intact packaging kept away from moisture.',
           ],
         },
         {
-          heading: 'Matching Rice Texture to Your Cooking Style',
+          heading: 'Practical Steps Before You Order',
           paragraphs: [
-            'For soft, fluffy rice paired with home-style dishes, Super I and Super II grades are great everyday picks. For balanced daily value or stir-fried dishes, Medium I and Medium II work reliably.',
-            'You can compare our Medium and Super catalog anytime and ask for texture advice via WhatsApp before ordering for Malang delivery.',
+            'Before purchasing from a local rice store in Malang or ordering via WhatsApp, confirm two straightforward points.',
+          ],
+          subheadings: [
+            {
+              title: '1. Confirm Dry, Fresh Storage',
+              paragraphs: [
+                'Ask whether stock has been stored properly in a dry space. Excessive humidity can quickly shorten shelf life.',
+              ],
+            },
+            {
+              title: '2. Match Pack Size to Your Household',
+              paragraphs: [
+                'Buying what your household finishes in two to four weeks helps maintain fresh cooking aroma and simplifies pantry storage.',
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'Checking Medium Rice Availability in Malang',
+          paragraphs: [
+            'TaniBeras focuses solely on Medium Rice for Malang City and Malang Regency. View reference figures on our Rice Prices page and confirm current availability via WhatsApp.',
           ],
         },
       ],
     },
   },
   {
-    id: 'art-2',
-    image: '/images/rice-milling.jpg',
-    publishedAt: '2026-10-28',
-    updatedAt: '2026-12-18',
+    id: 'harga-beras-medium-malang',
+    imageBase: '/images/harga-beras-medium-malang',
+    publishedAt: '2026-12-19',
+    updatedAt: '2026-12-25',
+    readMinutes: 4,
     idContent: {
-      slug: 'mengenal-jenis-beras-premium-dan-medium',
-      metaTitle: 'Mengenal Jenis Beras Premium dan Medium | TaniBeras Malang',
+      slug: 'harga-beras-medium-di-malang',
+      title: 'Harga Beras Medium di Malang: Cara Membaca Estimasi Pasar',
+      metaTitle: 'Harga Beras Medium di Malang: Panduan Estimasi | TaniBeras',
       metaDescription:
-        'Ketahui perbedaan utama beras premium (super) dan beras medium dari segi keutuhan butir, derajat sosoh, tekstur nasi, dan kegunaannya untuk rumah tangga maupun usaha.',
-      title: 'Mengenal Jenis Beras Premium dan Medium',
-      category: 'Edukasi Pangan',
-      dateLabel: '28 Oktober 2026',
-      readTime: '4 menit baca',
+        'Pelajari cara memahami estimasi harga beras medium per kg maupun kemasan di Kota dan Kabupaten Malang sebelum memesan.',
       excerpt:
-        'Perbandingan lengkap antara beras kualitas medium dan super/premium agar Anda tidak salah pilih untuk kebutuhan harian maupun usaha kuliner.',
-      imageAlt: 'Beras putih bersih hasil penggilingan modern yang menunjukkan kualitas butir utuh',
+        'Memahami perbedaan antara estimasi harga pasar dan harga jual terbaru saat mencari beras medium di wilayah Malang.',
+      imageAlt: 'Karung kecil beras medium dengan sendok takar kayu untuk referensi harga di Malang',
+      category: 'Harga Beras',
       sections: [
         {
-          heading: 'Apa Perbedaan Utama Beras Premium dan Medium?',
+          heading: 'Mengapa Website Menampilkan Estimasi Harga',
           paragraphs: [
-            'Istilah beras medium dan beras premium (sering juga dikelompokkan sebagai kualitas super di pasar lokal) mengacu pada standar fisik seperti persentase butir patah, derajat sosoh, kadar air, dan kebersihan butir.',
-            'Kedua jenis ini sama-sama aman dan bergizi untuk dikonsumsi. Perbedaannya lebih banyak terlihat pada tampilan visual bulir beras dan kelembutan nasi setelah dimasak.',
+            'Harga beras di tingkat lokal tidak selalu tetap. Fluktuasi pasokan gabah, kondisi musim panen, dan biaya distribusi membuat harga dapat berubah sewaktu-waktu.',
+            'Oleh karena itu, estimasi harga beras medium di TaniBeras hanya digunakan sebagai referensi awal bagi masyarakat Kota Malang dan Kabupaten Malang — bukan harga jual resmi yang mengikat.',
           ],
         },
         {
-          heading: 'Karakteristik Beras Medium',
-          subheading: 'Pilihan Ekonomis untuk Konsumsi Harian',
+          heading: 'Cara Menghitung Perkiraan Belanja Beras Rumah Tangga',
           paragraphs: [
-            'Beras medium seperti Beras Medium II dan Medium I memiliki tingkat keutuhan butir baik dengan harga lebih ekonomis. Tekstur nasinya seimbang, pulen sedang, dan tidak cepat basi ketika disimpan di penghangat nasi.',
+            'Untuk memperkirakan kebutuhan belanja beras bulanan, kalikan estimasi harga per kilogram dengan jumlah kilogram yang biasanya dikonsumsi keluarga Anda.',
           ],
-          bullets: [
-            'Cocok untuk anggaran belanja bulanan keluarga.',
-            'Ideal bagi warung makan, rumah makan rumahan, maupun usaha kuliner harian di Malang.',
-            'Tersedia dalam kemasan praktis 5 kg dan 10 kg.',
+          subheadings: [
+            {
+              title: 'Gunakan Estimasi Sebagai Patokan Awal',
+              paragraphs: [
+                'Jika kebutuhan rumah tangga Anda adalah 10 kg per minggu, angka estimasi membantu menyusun anggaran kasar sebelum mengonfirmasi harga harian yang berlaku.',
+              ],
+            },
+            {
+              title: 'Perhitungkan Biaya Pengiriman',
+              paragraphs: [
+                'Untuk pemesanan antar di wilayah Kota Malang maupun Kabupaten Malang, pastikan Anda menanyakan apakah total biaya sudah termasuk ongkos kirim ke kecamatan tujuan.',
+              ],
+            },
           ],
         },
         {
-          heading: 'Karakteristik Beras Super / Premium',
+          heading: 'Cek Estimasi dan Harga Terbaru',
           paragraphs: [
-            'Beras Super II dan Super I melewati tahap sortasi lebih ketat sehingga butir kepala utuhnya lebih dominan, tampilan lebih bening seragam, serta aroma alami lebih terasa.',
-            'Jenis ini sangat pas untuk santapan keluarga yang mengutamakan nasi ekstra pulen, layanan katering, maupun restoran. Cek langsung perbandingan estimasi harga kedua kategori di halaman katalog TaniBeras.',
+            'Anda dapat menggunakan kalkulator estimasi kemasan di halaman Harga Beras, lalu menghubungi WhatsApp resmi TaniBeras untuk menanyakan harga terbaru Beras Medium hari ini.',
           ],
         },
       ],
     },
     enContent: {
-      slug: 'understanding-premium-and-medium-rice',
-      metaTitle: 'Understanding Premium and Medium Rice Grades | TaniBeras',
+      slug: 'medium-rice-prices-in-malang',
+      title: 'Medium Rice Prices in Malang: Reading Market Estimates',
+      metaTitle: 'Medium Rice Prices in Malang Guide | TaniBeras',
       metaDescription:
-        'Compare premium (super) and medium rice by whole-grain ratio, polishing level, cooked texture, and best everyday use for homes and food businesses in Malang.',
-      title: 'Understanding Premium and Medium Rice Grades',
-      category: 'Rice Education',
-      dateLabel: 'October 28, 2026',
-      readTime: '4 min read',
+        'Understand the difference between market reference estimates and confirmed daily prices when buying medium rice in Malang.',
       excerpt:
-        'A clear breakdown of medium vs super/premium rice so you can pick the right grade for family dinners, catering, or daily food stalls.',
-      imageAlt: 'Clean modern milled white rice illustrating whole grain quality',
+        'How to use per-kilogram estimates to budget household rice spending before confirming the latest price in Malang.',
+      imageAlt: 'Small woven bag of medium rice with wooden scoop representing Malang price reference',
+      category: 'Rice Prices',
       sections: [
         {
-          heading: 'What Separates Premium and Medium Rice?',
+          heading: 'Why Online Figures Are Shown as Estimates',
           paragraphs: [
-            'Medium and premium (often called super grade in local markets) refer to physical grading traits such as whole-kernel percentage, degree of milling, moisture level, and grain cleanliness.',
-            'Both grades are nutritious and suitable for daily meals. The biggest differences show up in grain uniformity and cooked softness.',
+            'Local rice prices shift with harvest supply, drying costs, and distribution expenses across East Java.',
+            'Because of these natural movements, prices listed on TaniBeras serve strictly as initial reference estimates rather than fixed official selling prices.',
           ],
         },
         {
-          heading: 'Medium Rice Characteristics',
-          subheading: 'Balanced Daily Value',
+          heading: 'Budgeting Household Rice Needs',
           paragraphs: [
-            'Medium II and Medium I rice balance grain quality with competitive pricing. They cook into evenly textured, moderately fluffy rice that holds up well throughout the day.',
+            'Multiply the per-kilogram reference figure by your household’s typical weekly or monthly consumption to plan an approximate food budget.',
           ],
-          bullets: [
-            'Smart fit for steady monthly household grocery budgets.',
-            'Popular for local eateries, boarding house kitchens, and everyday meals in Malang.',
-            'Available in convenient 5 Kg and 10 Kg sealed bags.',
-          ],
-        },
-        {
-          heading: 'Super / Premium Rice Characteristics',
-          paragraphs: [
-            'Super II and Super I undergo tighter color and size sorting, producing higher whole-grain consistency, clean translucence, and softer, naturally aromatic cooked rice.',
-            'Ideal for families who love extra-fluffy rice, catering trays, and restaurants. Compare both categories in our rice catalog anytime.',
+          subheadings: [
+            {
+              title: 'Confirm Delivery Fees Separately',
+              paragraphs: [
+                'When ordering delivery within Malang City or Malang Regency, always confirm shipping costs for your specific district via WhatsApp.',
+              ],
+            },
           ],
         },
       ],
     },
   },
   {
-    id: 'art-3',
-    image: '/images/rice-packaging.jpg',
-    publishedAt: '2026-10-15',
-    updatedAt: '2026-12-18',
+    id: 'tips-menyimpan-beras',
+    imageBase: '/images/penyimpanan-beras-rumah',
+    publishedAt: '2026-12-19',
+    updatedAt: '2026-12-25',
+    readMinutes: 5,
     idContent: {
-      slug: 'tips-membeli-beras-murah-di-malang',
-      metaTitle: 'Tips Membeli Beras Murah di Malang yang Tetap Berkualitas',
+      slug: 'tips-menyimpan-beras-agar-tidak-berkutu',
+      title: 'Tips Menyimpan Beras Agar Tidak Berkutu dan Tetap Segar',
+      metaTitle: 'Tips Menyimpan Beras Agar Tidak Berkutu | TaniBeras',
       metaDescription:
-        'Strategi hemat membeli beras murah di Kota Malang dan Kabupaten Malang tanpa mengorbankan kebersihan, keutuhan butir, dan kejujuran timbangan.',
-      title: 'Tips Membeli Beras Murah di Malang',
-      category: 'Info Lokal Malang',
-      dateLabel: '15 Oktober 2026',
-      readTime: '4 menit baca',
+        'Cara praktis menyimpan beras medium di rumah agar tetap kering, bebas bau apek, dan mengurangi risiko kutu beras.',
       excerpt:
-        'Cara cerdas mendapatkan beras harga bersaing di Kota maupun Kabupaten Malang tanpa terjebak beras apek atau timbangan kurang.',
-      imageAlt: 'Kemasan beras 5 kg dan 10 kg siap kirim untuk pembeli di Kota dan Kabupaten Malang',
-      sections: [
-        {
-          heading: 'Berburu Beras Murah Bukan Berarti Mengorbankan Kualitas',
-          paragraphs: [
-            'Saat mencari informasi jual beras murah di Malang, harga terendah per kilogram sering menarik perhatian. Namun, beras yang terlalu banyak menir, terlalu lembap, atau berbau apek justru membuat boros karena nasi cepat basi.',
-            'Kuncinya adalah membandingkan harga dengan mutu giling, kebersihan butir, serta kejelasan layanan pengiriman di wilayah Kota Malang maupun Kabupaten Malang.',
-          ],
-        },
-        {
-          heading: 'Langkah Hemat Membeli Beras di Area Malang',
-          subheading: 'Perhatikan Berat Bersih dan Biaya Pengantaran',
-          paragraphs: [
-            'Memperhitungkan total biaya hingga sampai di depan pintu rumah sering kali lebih akurat daripada sekadar melihat harga etalase.',
-          ],
-          bullets: [
-            'Bandingkan estimasi harga per kg untuk kemasan 5 kg dan 10 kg.',
-            'Pilih toko beras online Malang yang transparan memberi tahu bahwa harga bersifat estimasi pasar dan dapat dikonfirmasi sebelum transaksi.',
-            'Tanyakan jadwal pengantaran dan ongkos kirim ke kecamatan Anda di Kota Malang atau Kabupaten Malang.',
-            'Sesuaikan grade beras: gunakan Beras Medium untuk konsumsi rutin atau menu gorengan, dan Beras Super untuk hidangan utama spesial.',
-          ],
-        },
-        {
-          heading: 'Pesan Praktis via WhatsApp',
-          paragraphs: [
-            'Di TaniBeras.com, Anda bisa menghitung estimasi harga kemasan 5 kg atau 10 kg terlebih dahulu lalu langsung menanyakan harga harian terbaru melalui WhatsApp resmi 0851-9086-1712.',
-          ],
-        },
-      ],
-    },
-    enContent: {
-      slug: 'tips-buying-affordable-rice-in-malang',
-      metaTitle: 'Tips for Buying Affordable Quality Rice in Malang | TaniBeras',
-      metaDescription:
-        'Smart strategies to buy competitively priced rice across Malang City and Malang Regency without compromising grain cleanliness or accurate bag weight.',
-      title: 'Tips for Buying Affordable Rice in Malang',
-      category: 'Malang Local Guide',
-      dateLabel: 'October 15, 2026',
-      readTime: '4 min read',
-      excerpt:
-        'Practical ways to find competitive rice prices in Malang City and Malang Regency while ensuring clean grains and fair bag weights.',
-      imageAlt: 'Sealed 5 kg and 10 kg rice bags ready for buyers in Malang City and Regency',
-      sections: [
-        {
-          heading: 'Affordable Does Not Mean Lower Standards',
-          paragraphs: [
-            'When searching for affordable rice in Malang, the lowest sticker price per kg can be tempting. However, overly broken, damp, or stale rice often costs more over time because cooked rice spoils quickly.',
-            'The smartest approach balances price per kg with clean milling, dry grain storage, and clear delivery service across Malang City and Malang Regency.',
-          ],
-        },
-        {
-          heading: 'Smart Buying Habits in Malang',
-          subheading: 'Check Net Weight and Final Delivered Cost',
-          paragraphs: [
-            'Comparing the full delivered price for your household helps avoid hidden costs from extra market trips.',
-          ],
-          bullets: [
-            'Compare per-kg estimates across both 5 Kg and 10 Kg bag options.',
-            'Choose suppliers who state clearly when prices are market reference estimates and confirm live rates before purchase.',
-            'Ask about delivery fees to your specific district in Malang City or Malang Regency.',
-            'Match rice grade to menu: Medium grades for budget daily meals, Super grades when softer fluffy texture matters most.',
-          ],
-        },
-        {
-          heading: 'Confirm Live Rates via WhatsApp',
-          paragraphs: [
-            'On TaniBeras.com, you can estimate 5 Kg or 10 Kg totals right in the catalog and verify daily pricing and stock directly on WhatsApp at 0851-9086-1712.',
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 'art-4',
-    image: '/images/harvest-modern.jpg',
-    publishedAt: '2026-10-02',
-    updatedAt: '2026-12-18',
-    idContent: {
-      slug: 'cara-menyimpan-beras-agar-tidak-mudah-berkutu',
-      metaTitle: 'Cara Menyimpan Beras agar Tidak Mudah Berkutu | TaniBeras',
-      metaDescription:
-        'Panduan menyimpan beras kemasan 5 kg dan 10 kg di rumah agar tetap kering, wangi alami, bebas bau apek, dan tidak mudah berkutu dengan bahan alami dapur.',
-      title: 'Cara Menyimpan Beras agar Tidak Mudah Berkutu',
+        'Langkah sederhana memilih wadah, mengatur suhu ruang, dan merawat stok beras medium di dapur rumah.',
+      imageAlt: 'Toples kaca dan keramik kedap udara berisi beras medium di meja dapur',
       category: 'Tips Dapur',
-      dateLabel: '02 Oktober 2026',
-      readTime: '3 menit baca',
-      excerpt:
-        'Langkah sederhana memilih wadah kedap udara, mengatur posisi simpan yang kering, dan tips alami mencegah kutu beras di rumah.',
-      imageAlt: 'Proses panen padi modern menghasilkan gabah berkualitas yang siap disimpan aman',
       sections: [
         {
-          heading: 'Penyebab Utama Beras Berbau Apek dan Berkutu',
+          heading: 'Gunakan Wadah Kedap Udara dan Kering',
           paragraphs: [
-            'Beras kering sebenarnya dapat bertahan cukup lama jika disimpan dengan benar. Masalah kutu beras dan bau apek biasanya muncul akibat ruangan dapur yang lembap, suhu hangat di dekat kompor, atau wadah penyimpanan yang tidak tertutup rapat.',
-            'Sisa beras lama yang tercampur langsung dengan beras baru tanpa membersihkan wadah terlebih dahulu juga mempercepat munculnya hama.',
-          ],
-        },
-        {
-          heading: 'Cara Penyimpanan yang Tepat di Rumah',
-          subheading: 'Gunakan Wadah Kedap Udara dan Kering',
-          paragraphs: [
-            'Setelah kemasan beras 5 kg atau 10 kg dibuka, pindahkan isi beras ke tempat penyimpanan yang bersih dan kering.',
+            'Kelembapan adalah pemicu utama munculnya bau apek dan pertumbuhan kutu beras. Memindahkan beras dari karung yang sudah terbuka ke wadah tertutup rapat membantu menjaga kualitas butir lebih lama.',
           ],
           bullets: [
-            'Pilih wadah bertutup rapat (food-grade kedap udara) untuk menahan kelembapan udara.',
-            'Letakkan wadah di rak kering yang sejuk, jauh dari kompor, bak cuci piring, dan paparan sinar matahari langsung.',
-            'Hindari menaruh karung beras menempel langsung di atas lantai keramik yang dingin dan lembap.',
-            'Habiskan stok lama terlebih dahulu dan bersihkan wadah sebelum menuang beras baru.',
+            'Pilih wadah kaca, keramik, atau plastik food-grade dengan tutup rapat.',
+            'Pastikan wadah benar-benar kering setelah dicuci sebelum diisi beras baru.',
+            'Simpan di tempat sejuk dan teduh, jauh dari kompor, wastafel, dan sinar matahari langsung.',
           ],
         },
         {
-          heading: 'Bahan Alami Pencegah Kutu Beras',
+          heading: 'Hindari Meletakkan Karung Langsung di Lantai',
           paragraphs: [
-            'Untuk perlindungan tambahan tanpa bahan kimia, selipkan beberapa lembar daun salam kering, cabai merah kering, atau siung bawang putih utuh (tidak dikupas) di dalam wadah penyimpanan. Aromanya membantu menjauhkan kutu beras tanpa mengubah rasa nasi.',
+            'Jika menyimpan stok cadangan di dalam karung, gunakan alas kayu atau rak penyimpanan agar udara di bawah karung tetap mengalir dan tidak menyerap dingin maupun lembap dari lantai.',
+          ],
+        },
+        {
+          heading: 'Terapkan Kebiasaan Pakai Stok Lama Lebih Dulu',
+          paragraphs: [
+            'Jangan mencampur beras baru dengan sisa beras lama di dasar wadah. Habiskan stok lama terlebih dahulu, bersihkan wadah dari remah halus, lalu isi kembali dengan beras baru agar kualitas tetap terjaga.',
           ],
         },
       ],
     },
     enContent: {
-      slug: 'how-to-store-rice-prevent-weevils',
-      metaTitle: 'How to Store Rice Properly to Prevent Weevils | TaniBeras',
+      slug: 'how-to-store-rice-keep-it-fresh',
+      title: 'How to Store Rice Safely and Prevent Weevils at Home',
+      metaTitle: 'Tips for Storing Rice Without Weevils | TaniBeras',
       metaDescription:
-        'Practical household tips for storing 5 kg and 10 kg rice bags to keep grains dry, fresh-smelling, mold-free, and protected from rice weevils naturally.',
-      title: 'How to Store Rice to Keep Weevils Away',
+        'Simple household storage habits to keep medium rice dry, fresh, and less prone to moisture or pests.',
+      excerpt:
+        'Practical tips on airtight containers, pantry placement, and rotating home rice stock.',
+      imageAlt: 'Airtight glass and ceramic jars filled with raw medium rice in a home kitchen',
       category: 'Kitchen Tips',
-      dateLabel: 'October 2, 2026',
-      readTime: '3 min read',
-      excerpt:
-        'Simple habits for airtight containers, dry pantry placement, and natural pantry remedies that keep your rice fresh longer.',
-      imageAlt: 'Modern rice harvesting ensuring clean dry paddy ready for safe storage',
       sections: [
         {
-          heading: 'Why Rice Gets Musty or Attracts Weevils',
+          heading: 'Switch to Dry, Airtight Containers',
           paragraphs: [
-            'Dry milled rice has a long natural shelf life when stored carefully. Musty smells and rice weevils usually come from humid corners, warmth near cooking stoves, or open bags exposed to moisture.',
-            'Pouring fresh rice straight on top of old grains without wiping down the container also makes pests more likely to appear.',
-          ],
-        },
-        {
-          heading: 'Best Storage Practices at Home',
-          subheading: 'Keep It Airtight, Cool, and Off the Floor',
-          paragraphs: [
-            'Once you open a 5 Kg or 10 Kg bag, transfer the grains into a clean, dry food-grade container with a tight lid.',
+            'Humidity is the main driver behind musty smells and rice weevils. Moving opened rice into airtight glass, ceramic, or food-grade plastic jars helps preserve freshness.',
           ],
           bullets: [
-            'Use an airtight lid to block kitchen humidity and insects.',
-            'Place the container away from stove heat, sinks, and direct sunlight.',
-            'Avoid resting open rice sacks directly on cool tiled floors where condensation forms.',
-            'Rotate stock (first in, first out) and wipe the bin dry before refilling.',
+            'Dry containers thoroughly after washing before refilling.',
+            'Keep jars away from stoves, sinks, and direct sunlight.',
+            'Avoid scooping rice with wet hands or damp measuring cups.',
           ],
         },
         {
-          heading: 'Natural Weevil Deterrents from Your Pantry',
+          heading: 'Keep Sacks Elevated Off Damp Floors',
           paragraphs: [
-            'For chemical-free protection, tuck a few dried bay leaves, dried red chilies, or unpeeled garlic cloves inside the rice bin. Their scent naturally discourages weevils without affecting cooked rice flavor.',
+            'If storing unopened bags, place them on a wooden pallet or shelf so air circulates underneath and floor moisture cannot soak through.',
+          ],
+        },
+        {
+          heading: 'Rotate Older Stock First',
+          paragraphs: [
+            'Finish older rice completely before pouring in fresh stock. Wipe out dust and crumbs between refills so every batch stays clean.',
           ],
         },
       ],
     },
   },
   {
-    id: 'art-5',
-    image: '/images/farmer-field.jpg',
-    publishedAt: '2026-09-19',
-    updatedAt: '2026-12-18',
+    id: 'perbedaan-beras-medium-premium',
+    imageBase: '/images/pengolahan-gabah-beras',
+    publishedAt: '2026-12-19',
+    updatedAt: '2026-12-25',
+    readMinutes: 4,
     idContent: {
-      slug: 'panduan-membeli-beras-5-kg-dan-10-kg',
-      metaTitle: 'Panduan Membeli Beras 5 Kg dan 10 Kg di Malang | TaniBeras',
+      slug: 'mengenal-perbedaan-beras-medium-dan-premium',
+      title: 'Mengenal Perbedaan Beras Medium dan Premium Secara Umum',
+      metaTitle: 'Perbedaan Beras Medium dan Premium | TaniBeras',
       metaDescription:
-        'Bingung memilih kemasan beras 5 kg atau 10 kg? Simak panduan menghitung kebutuhan beras bulanan keluarga, anak kos, dan warung makan di Malang.',
-      title: 'Panduan Membeli Beras 5 Kg dan 10 Kg',
-      category: 'Panduan Belanja',
-      dateLabel: '19 September 2026',
-      readTime: '4 menit baca',
+        'Penjelasan edukatif perbedaan beras medium dan premium dari sisi tingkat butir utuh, fungsi harian, dan pertimbangan harga.',
       excerpt:
-        'Cara tepat menentukan ukuran kemasan 5 kg atau 10 kg berdasarkan jumlah anggota rumah tangga, ruang simpan, dan frekuensi memasak.',
-      imageAlt: 'Petani mitra memeriksa kualitas panen padi untuk pengemasan beras 5 kg dan 10 kg',
+        'Artikel edukasi mengenai perbedaan umum karakteristik beras medium dan premium untuk membantu keputusan belanja rumah tangga.',
+      imageAlt: 'Pengolahan dan penjemuran gabah menjadi beras di atas anyaman bambu',
+      category: 'Edukasi Beras',
       sections: [
         {
-          heading: 'Menghitung Kebutuhan Beras Bulanan Secara Praktis',
+          heading: 'Perbandingan Karakteristik Umum',
           paragraphs: [
-            'Rata-rata satu orang dewasa membutuhkan sekitar 300 hingga 400 gram beras per hari jika makan nasi secara rutin. Dengan estimasi sederhana ini, Anda dapat memilih kemasan yang pas tanpa takut kehabisan atau menyimpan terlalu lama.',
+            'Di pasaran Indonesia, pengelompokan beras secara umum dibedakan berdasarkan tingkat keutuhan butir, derajat sosoh, dan tampilan fisik hasil penggilingan.',
+            'Beras medium umumnya memiliki toleransi butir patah yang lebih besar dibandingkan beras premium, namun harganya cenderung lebih bersahabat untuk konsumsi harian keluarga.',
           ],
-          bullets: [
-            '1 orang (anak kos / lajang): kemasan 5 kg umumnya cukup untuk sekitar 2–3 minggu.',
-            'Keluarga kecil (2–3 orang): 1 kemasan 10 kg atau 2 kemasan 5 kg mencukupi sekitar 2–3 minggu.',
-            'Keluarga menengah (4–5 orang): rata-rata memerlukan 15–20 kg per bulan.',
-            'Warung makan / katering: kombinasi beberapa karung 10 kg memudahkan rotasi stok harian.',
+          subheadings: [
+            {
+              title: 'Beras Medium',
+              paragraphs: [
+                'Sering dipilih untuk kebutuhan makan sehari-hari karena ekonomis, mudah diolah menjadi berbagai masakan Indonesia, dan tersedia luas di pasar maupun toko beras lokal Malang.',
+              ],
+            },
+            {
+              title: 'Beras Premium (Referensi Edukasi)',
+              paragraphs: [
+                'Memiliki tingkat butir kepala utuh lebih tinggi dan sortasi warna lebih seragam sehingga harganya biasanya berada di atas beras medium. Sebagai informasi, TaniBeras saat ini tidak menjual beras premium dan hanya berfokus menyediakan Beras Medium.',
+              ],
+            },
           ],
         },
         {
-          heading: 'Kapan Sebaiknya Memilih Kemasan 5 Kg?',
-          subheading: 'Fleksibel dan Mudah Disimpan',
+          heading: 'Kapan Beras Medium Lebih Cocok Dipilih?',
           paragraphs: [
-            'Kemasan 5 kg sangat praktis bagi Anda yang memiliki ruang dapur terbatas, baru pertama kali mencoba varian kualitas tertentu, atau ingin menjaga beras tetap cepat habis sehingga selalu segar.',
-          ],
-        },
-        {
-          heading: 'Kapan Kemasan 10 Kg Lebih Efisien?',
-          paragraphs: [
-            'Kemasan 10 kg ideal bagi keluarga aktif maupun usaha kuliner kecil di Malang yang memasak setiap hari dan sudah memiliki wadah simpan kedap udara memadai. Gunakan kalkulator kemasan di katalog TaniBeras untuk melihat perbandingan estimasi harganya.',
+            'Untuk mayoritas keluarga yang memasak nasi setiap hari, beras medium menawarkan keseimbangan praktis antara anggaran belanja bulanan dan kualitas sajian harian.',
           ],
         },
       ],
     },
     enContent: {
-      slug: 'guide-buying-5kg-and-10kg-rice-bags',
-      metaTitle: 'Guide to Buying 5 Kg vs 10 Kg Rice Bags in Malang | TaniBeras',
+      slug: 'understanding-medium-vs-premium-rice',
+      title: 'Understanding the General Difference Between Medium and Premium Rice',
+      metaTitle: 'Medium vs Premium Rice Explained | TaniBeras',
       metaDescription:
-        'Not sure whether to buy 5 kg or 10 kg rice bags? Estimate monthly rice needs for students, families, and small eateries in Malang with this guide.',
-      title: 'Guide to Buying 5 Kg and 10 Kg Rice Bags',
-      category: 'Shopping Guide',
-      dateLabel: 'September 19, 2026',
-      readTime: '4 min read',
+        'An educational overview comparing medium and premium rice grades in Indonesia by grain integrity, daily use, and budget.',
       excerpt:
-        'How to choose between 5 Kg and 10 Kg rice bags based on household size, pantry space, and cooking frequency.',
-      imageAlt: 'Partner farmer checking paddy quality destined for 5 kg and 10 kg rice bags',
+        'Learn how rice grades differ in general—and note that TaniBeras currently focuses exclusively on Medium Rice.',
+      imageAlt: 'Traditional post-harvest paddy and white rice drying mats in Indonesia',
+      category: 'Rice Education',
       sections: [
         {
-          heading: 'Estimating Monthly Rice Needs',
+          heading: 'General Grade Differences',
           paragraphs: [
-            'As a simple rule of thumb, one adult typically consumes around 300 to 400 grams of uncooked rice per day when eating rice-based meals regularly. This makes bag sizing straightforward.',
+            'In Indonesia, rice grades are commonly distinguished by whole-grain ratio, milling degree, and visual uniformity.',
+            'Medium rice allows slightly higher broken-grain tolerance than premium rice, keeping prices more practical for daily household cooking.',
           ],
-          bullets: [
-            '1 person (student / solo): a 5 Kg bag usually lasts 2 to 3 weeks.',
-            'Small family (2–3 people): one 10 Kg bag or two 5 Kg bags cover roughly 2 to 3 weeks.',
-            'Medium family (4–5 people): typically 15–20 Kg per month.',
-            'Small eateries / catering: multiple 10 Kg bags simplify daily stock rotation.',
-          ],
-        },
-        {
-          heading: 'When Is a 5 Kg Bag Better?',
-          subheading: 'Compact & Easy to Keep Fresh',
-          paragraphs: [
-            'A 5 Kg bag is great if you have limited kitchen shelf space, want to test a new rice grade first, or prefer smaller bags that stay fresh from first scoop to last.',
-          ],
-        },
-        {
-          heading: 'When Does a 10 Kg Bag Make Sense?',
-          paragraphs: [
-            'A 10 Kg bag works best for active families and local eateries in Malang that cook daily and already keep an airtight storage bin. Use our catalog toggle to preview estimated prices for both sizes instantly.',
+          subheadings: [
+            {
+              title: 'Medium Rice',
+              paragraphs: [
+                'Widely chosen for everyday family meals thanks to balanced cost and dependable cooking versatility across Malang households.',
+              ],
+            },
+            {
+              title: 'Premium Rice (Educational Context)',
+              paragraphs: [
+                'Typically undergoes tighter sorting for higher whole-kernel percentages at a higher price point. Please note TaniBeras does not sell premium rice and focuses exclusively on Medium Rice.',
+              ],
+            },
           ],
         },
       ],
     },
   },
   {
-    id: 'art-6',
-    image: '/images/hero-paddy.jpg',
-    publishedAt: '2026-09-05',
-    updatedAt: '2026-12-18',
+    id: 'tips-membeli-beras-rumah-tangga',
+    imageBase: '/images/toko-beras-malang',
+    publishedAt: '2026-12-19',
+    updatedAt: '2026-12-25',
+    readMinutes: 4,
     idContent: {
-      slug: 'mengenal-harga-beras-di-wilayah-malang',
-      metaTitle: 'Mengenal Harga Beras di Wilayah Malang & Faktor Penentunya',
+      slug: 'tips-membeli-beras-untuk-kebutuhan-rumah-tangga',
+      title: 'Tips Membeli Beras untuk Kebutuhan Rumah Tangga di Malang',
+      metaTitle: 'Tips Membeli Beras Rumah Tangga Malang | TaniBeras',
       metaDescription:
-        'Pahami faktor yang memengaruhi naik turunnya harga beras di Kota Malang dan Kabupaten Malang serta cara mengecek harga referensi harian secara bijak.',
-      title: 'Mengenal Harga Beras di Wilayah Malang',
-      category: 'Info Harga Malang',
-      dateLabel: '05 September 2026',
-      readTime: '5 menit baca',
+        'Panduan memperkirakan kebutuhan kg per bulan, memilih kemasan praktis, dan tips aman memesan beras via WhatsApp di Malang.',
       excerpt:
-        'Mengapa harga beras dapat berubah mengikuti musim panen, kualitas giling, dan biaya distribusi di Kota serta Kabupaten Malang?',
-      imageAlt: 'Hamparan sawah hijau subur yang menjadi bagian dari rantai pasok beras wilayah Malang',
+        'Cara sederhana mengatur pembelian beras rutin agar hemat, segar, dan sesuai ruang simpan dapur keluarga.',
+      imageAlt: 'Beras medium segar dalam mangkuk keramik untuk perencanaan kebutuhan rumah tangga',
+      category: 'Panduan Rumah Tangga',
       sections: [
         {
-          heading: 'Mengapa Harga Beras Bersifat Dinamis?',
+          heading: 'Hitung Kebutuhan Konsumsi Bulanan',
           paragraphs: [
-            'Di pasar Kota Malang maupun Kabupaten Malang, harga beras dapat berubah dari waktu ke waktu. Hal ini wajar karena beras merupakan komoditas pangan yang mengikuti siklus panen pertanian serta permintaan musiman.',
-            'Oleh karena itu, harga yang tercantum di TaniBeras.com selalu diberi label jelas sebagai Estimasi Harga Pasar agar konsumen memahami bahwa angka tersebut merupakan referensi, bukan harga tetap permanen.',
+            'Setiap rumah tangga memiliki jumlah anggota dan frekuensi makan yang berbeda. Mencatat berapa minggu satu kemasan 5 kg atau 10 kg habis membantu Anda menentukan jadwal belanja beras yang lebih tepat.',
           ],
         },
         {
-          heading: 'Faktor Utama yang Memengaruhi Harga Beras Malang',
-          subheading: 'Dari Panen Raya hingga Kualitas Pascapanen',
+          heading: 'Bandingkan Harga per Kilogram, Bukan Hanya Harga Karung',
           paragraphs: [
-            'Beberapa faktor utama yang menentukan kisaran harga per kilogram antara lain:',
-          ],
-          bullets: [
-            'Musim panen: saat panen raya, pasokan gabah melimpah sehingga harga cenderung lebih stabil dan bersaing.',
-            'Kualitas giling & varietas: tingkat keutuhan butir (Medium II, Medium I, Super II, Super I) memengaruhi hasil sortasi dan harga.',
-            'Kadar air & penyimpanan: pengeringan tepat menjaga daya tahan beras dan membutuhkan biaya pengolahan terukur.',
-            'Distribusi lokal: jarak dan volume pengiriman di wilayah Kota Malang maupun Kabupaten Malang turut diperhitungkan saat konfirmasi pesanan.',
+            'Saat membandingkan toko beras murah di Malang, selalu hitung harga per kilogram agar perbandingan antar ukuran kemasan tetap adil. Jangan lupa perhitungkan juga biaya pengantaran bila menggunakan layanan kirim.',
           ],
         },
         {
-          heading: 'Cara Mengecek Harga Terbaru Hari Ini',
+          heading: 'Pastikan Komunikasi Jelas Sebelum Pengiriman',
           paragraphs: [
-            'Untuk mendapatkan kepastian harga jual harian, ketersediaan stok, dan biaya kirim sesuai kecamatan Anda di Malang Raya, silakan gunakan tombol Tanya Harga via WhatsApp di katalog TaniBeras atau hubungi langsung 0851-9086-1712.',
+            'Saat memesan beras via WhatsApp, sebutkan kecamatan Anda di Kota Malang atau Kabupaten Malang, ukuran kemasan yang diinginkan, dan konfirmasi ulang total biaya sebelum pengantaran dilakukan.',
           ],
         },
       ],
     },
     enContent: {
-      slug: 'understanding-rice-prices-in-malang',
-      metaTitle: 'Understanding Rice Prices in Malang & Key Factors | TaniBeras',
+      slug: 'tips-for-buying-household-rice-malang',
+      title: 'Tips for Buying Household Rice in Malang',
+      metaTitle: 'Household Rice Buying Tips in Malang | TaniBeras',
       metaDescription:
-        'Learn what drives rice price fluctuations in Malang City and Malang Regency and how to check transparent daily market estimates before ordering.',
-      title: 'Understanding Rice Prices in the Malang Area',
-      category: 'Malang Market Info',
-      dateLabel: 'September 5, 2026',
-      readTime: '5 min read',
+        'How to estimate monthly rice needs, compare per-kg value fairly, and order smoothly via WhatsApp in Malang.',
       excerpt:
-        'Why rice prices move with harvest seasons, milling grade, and local delivery logistics across Malang City and Malang Regency.',
-      imageAlt: 'Green Indonesian paddy fields forming part of the rice supply chain for Malang',
+        'Simple habits for managing family rice purchases so your kitchen stays stocked without overbuying.',
+      imageAlt: 'Ceramic bowl of clean medium rice prepared for household pantry planning',
+      category: 'Household Guide',
       sections: [
         {
-          heading: 'Why Are Rice Prices Dynamic?',
+          heading: 'Track Your Monthly Consumption',
           paragraphs: [
-            'Across Malang City and Malang Regency, retail rice prices naturally shift over time. As an agricultural staple, rice responds to harvest cycles, weather, and seasonal demand.',
-            'That is why prices shown on TaniBeras.com are clearly labeled as Market Price Estimates—giving you a helpful reference before confirming live rates.',
+            'Noting how long a 5 kg or 10 kg bag lasts helps prevent both sudden shortages and stale overstock sitting in warm cabinets.',
           ],
         },
         {
-          heading: 'Main Factors Behind Malang Rice Pricing',
-          subheading: 'From Harvest Seasons to Milling Quality',
+          heading: 'Compare Price per Kilogram',
           paragraphs: [
-            'Several key elements shape the per-kilogram estimate for each rice grade:',
-          ],
-          bullets: [
-            'Harvest cycles: peak harvest periods expand paddy supply and generally keep prices more competitive.',
-            'Grain grade & variety: whole-grain sorting levels (Medium II, Medium I, Super II, Super I) influence yield and cost.',
-            'Drying & handling: proper moisture reduction under 14% protects shelf life and requires careful post-harvest processing.',
-            'Local delivery: distance and order volume inside Malang City or Malang Regency are confirmed during WhatsApp inquiry.',
+            'Always divide package totals by weight when comparing local rice stores in Malang, and include delivery fees in your final comparison.',
           ],
         },
         {
-          heading: 'How to Check Today’s Confirmed Rate',
+          heading: 'Confirm Details Clearly on WhatsApp',
           paragraphs: [
-            'To verify daily pricing, stock levels, and delivery cost to your district in Malang, click Ask for Price via WhatsApp inside the catalog or message 0851-9086-1712 directly.',
+            'Share your district within Malang City or Malang Regency, preferred pack weight, and confirm the current total price before delivery.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'faktor-harga-beras-malang',
+    imageBase: '/images/proses-panen-padi',
+    publishedAt: '2026-12-19',
+    updatedAt: '2026-12-25',
+    readMinutes: 5,
+    idContent: {
+      slug: 'faktor-yang-memengaruhi-harga-beras-di-malang',
+      title: 'Faktor yang Memengaruhi Harga Beras di Malang Sepanjang Tahun',
+      metaTitle: 'Faktor Harga Beras di Malang | TaniBeras',
+      metaDescription:
+        'Kenali penyebab naik turunnya harga beras medium di Malang mulai dari musim panen, cuaca, biaya pengeringan, hingga distribusi.',
+      excerpt:
+        'Penjelasan ringkas mengenai faktor pertanian dan rantai pasok yang memengaruhi pergerakan harga beras di wilayah Malang.',
+      imageAlt: 'Malai padi menguning di sawah Indonesia sebagai penentu pasokan dan harga beras',
+      category: 'Pertanian & Pasar',
+      sections: [
+        {
+          heading: 'Siklus Panen Raya dan Paceklik',
+          paragraphs: [
+            'Pasokan beras sangat bergantung pada siklus tanam padi. Saat panen raya berlangsung di sentra produksi Jawa Timur, ketersediaan gabah meningkat dan harga cenderung lebih landai. Sebaliknya, pada jeda antar panen harga dapat ikut terdorong naik.',
+          ],
+        },
+        {
+          heading: 'Faktor Cuaca dan Proses Pengeringan',
+          paragraphs: [
+            'Curah hujan tinggi memengaruhi jadwal panen serta menyulitkan penjemuran gabah secara alami. Penggunaan pengering tambahan memerlukan biaya energi ekstra yang pada akhirnya ikut memengaruhi harga beras siap jual.',
+          ],
+        },
+        {
+          heading: 'Biaya Pengolahan, Kemasan, dan Pengangkutan',
+          paragraphs: [
+            'Perjalanan gabah dari sawah ke penggilingan lalu didistribusikan ke Kota Malang dan Kabupaten Malang melibatkan biaya tenaga kerja, kemasan, dan bahan bakar. Semua komponen ini menentukan harga aktual di tingkat pembeli.',
+          ],
+        },
+        {
+          heading: 'Cara Bijak Menyikapi Perubahan Harga',
+          paragraphs: [
+            'Pantau estimasi referensi secara berkala dan selalu konfirmasi harga terbaru sebelum membeli dalam jumlah besar melalui WhatsApp TaniBeras.',
+          ],
+        },
+      ],
+    },
+    enContent: {
+      slug: 'factors-affecting-rice-prices-in-malang',
+      title: 'Factors That Affect Rice Prices in Malang Throughout the Year',
+      metaTitle: 'What Affects Rice Prices in Malang | TaniBeras',
+      metaDescription:
+        'Explore the agricultural and supply factors behind medium rice price changes in Malang, from harvest cycles to drying and transport.',
+      excerpt:
+        'A plain-language look at why rice pricing shifts across harvest seasons and local distribution conditions.',
+      imageAlt: 'Golden-green ripening rice panicles in morning light inside an Indonesian field',
+      category: 'Agriculture & Market',
+      sections: [
+        {
+          heading: 'Harvest Peaks and Off-Peak Periods',
+          paragraphs: [
+            'When main harvests arrive across East Java, paddy supply rises and prices generally ease. Between harvest cycles tighter supply pushes market prices higher.',
+          ],
+        },
+        {
+          heading: 'Weather and Post-Harvest Drying',
+          paragraphs: [
+            'Heavy rainfall delays harvesting and sun drying, increasing reliance on mechanical dryers and raising processing costs.',
+          ],
+        },
+        {
+          heading: 'Milling, Packaging, and Distribution',
+          paragraphs: [
+            'Moving paddy through milling facilities and delivering rice into Malang City and Malang Regency involves labor, packaging, and fuel expenses that influence final pricing.',
           ],
         },
       ],
@@ -560,33 +536,13 @@ export const BLOG_ARTICLES: BlogArticleRecord[] = [
   },
 ];
 
-export function getArticlesForLocale(locale: Locale) {
-  return BLOG_ARTICLES.map((record) => ({
-    id: record.id,
-    image: record.image,
-    publishedAt: record.publishedAt,
-    updatedAt: record.updatedAt,
-    alternateSlug:
-      locale === 'id' ? record.enContent.slug : record.idContent.slug,
-    ...(locale === 'id' ? record.idContent : record.enContent),
-  }));
-}
-
-export function getArticleBySlug(locale: Locale, slug: string) {
-  const record = BLOG_ARTICLES.find((item) =>
+export function getArticleBySlug(
+  slug: string,
+  locale: Locale
+): BlogArticle | undefined {
+  return BLOG_ARTICLES.find((article) =>
     locale === 'id'
-      ? item.idContent.slug === slug
-      : item.enContent.slug === slug
+      ? article.idContent.slug === slug
+      : article.enContent.slug === slug
   );
-  if (!record) return null;
-
-  return {
-    id: record.id,
-    image: record.image,
-    publishedAt: record.publishedAt,
-    updatedAt: record.updatedAt,
-    idSlug: record.idContent.slug,
-    enSlug: record.enContent.slug,
-    ...(locale === 'id' ? record.idContent : record.enContent),
-  };
 }

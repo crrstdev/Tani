@@ -1,7 +1,13 @@
 import { businessConfig } from '@/businessConfig';
-import { RICE_PRODUCTS } from '@/data/products';
-import { getLocalizedProduct, getDictionary } from '@/data/translations';
-import { SITE_URL, buildLocaleUrl, type Locale } from './i18n';
+import { MEDIUM_RICE_PRODUCT, type PriceType } from '@/data/products';
+import { getDictionary } from '@/data/translations';
+import {
+  SITE_URL,
+  buildLocaleUrl,
+  buildPageUrl,
+  getPagePath,
+  type Locale,
+} from './i18n';
 import { calculatePackagePrice } from './catalog';
 
 export function buildOrganizationSchema(locale: Locale) {
@@ -11,7 +17,7 @@ export function buildOrganizationSchema(locale: Locale) {
     '@id': `${SITE_URL}/#organization`,
     name: 'TaniBeras.com',
     alternateName: businessConfig.businessName,
-    url: buildLocaleUrl(locale),
+    url: buildPageUrl(locale, 'home'),
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}/android-chrome-512x512.png`,
@@ -39,7 +45,7 @@ export function buildWebSiteSchema(locale: Locale) {
   return {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/${locale}#website`,
-    url: buildLocaleUrl(locale),
+    url: buildPageUrl(locale, 'home'),
     name: 'TaniBeras.com',
     description: dict.meta.homeDescription,
     inLanguage: locale === 'id' ? 'id-ID' : 'en',
@@ -64,59 +70,46 @@ export function buildBreadcrumbSchema(
 }
 
 /**
- * Emits Product structured data honestly:
- * Market estimate prices are NOT marked as confirmed official Offers.
- * Only products with priceType === 'confirmed_selling_price' include Offer markup.
+ * Emits honest Product structured data exclusively for Beras Medium.
+ * Market estimates are NEVER marked as confirmed Offer prices.
  */
-export function buildProductsSchema(locale: Locale) {
-  return {
-    '@type': 'ItemList',
-    name:
+export function buildMediumRiceProductSchema(locale: Locale) {
+  const product = MEDIUM_RICE_PRODUCT;
+  const schema: Record<string, unknown> = {
+    '@type': 'Product',
+    name: locale === 'id' ? 'Beras Medium' : 'Medium Rice',
+    description:
       locale === 'id'
-        ? 'Katalog Beras TaniBeras Malang'
-        : 'TaniBeras Rice Catalog Malang',
-    itemListElement: RICE_PRODUCTS.map((product, idx) => {
-      const localized = getLocalizedProduct(product, locale);
-      const baseProduct: Record<string, unknown> = {
-        '@type': 'Product',
-        name: localized.name,
-        description: localized.description,
-        image: `${SITE_URL}${product.image}`,
-        sku: product.id,
-        category: localized.categoryLabel,
-        brand: {
-          '@type': 'Brand',
-          name: businessConfig.businessName,
-        },
-      };
-
-      if (product.priceType === 'confirmed_selling_price') {
-        baseProduct.offers = businessConfig.packagingWeightsKg.map(
-          (weightKg) => ({
-            '@type': 'Offer',
-            name: `${localized.name} ${weightKg} Kg`,
-            price: calculatePackagePrice(product.pricePerKg, weightKg),
-            priceCurrency: 'IDR',
-            availability: 'https://schema.org/InStock',
-            url: buildLocaleUrl(locale, 'produk'),
-          })
-        );
-      }
-
-      return {
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: baseProduct,
-      };
-    }),
+        ? 'Beras Medium untuk kebutuhan rumah tangga di wilayah Kota Malang dan Kabupaten Malang dengan pemesanan langsung melalui WhatsApp.'
+        : 'Medium Rice for everyday household needs across Malang City and Malang Regency, ordered directly via WhatsApp.',
+    image: `${SITE_URL}/images/beras-medium-malang.jpg`,
+    sku: product.id,
+    category: locale === 'id' ? 'Beras Medium' : 'Medium Rice',
+    brand: {
+      '@type': 'Brand',
+      name: businessConfig.businessName,
+    },
+    url: buildPageUrl(locale, 'products'),
   };
+
+  if ((product.priceType as PriceType) === 'confirmed_selling_price') {
+    schema.offers = businessConfig.packagingWeightsKg.map((weightKg) => ({
+      '@type': 'Offer',
+      name: `${schema.name} ${weightKg} Kg`,
+      price: calculatePackagePrice(product.pricePerKg, weightKg),
+      priceCurrency: 'IDR',
+      availability: 'https://schema.org/InStock',
+      url: buildPageUrl(locale, 'products'),
+    }));
+  }
+
+  return schema;
 }
 
-export function buildFaqSchema(locale: Locale) {
-  const dict = getDictionary(locale);
+export function buildFaqSchema(items: { question: string; answer: string }[]) {
   return {
     '@type': 'FAQPage',
-    mainEntity: dict.faq.items.map((item) => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -132,20 +125,20 @@ export function buildArticleSchema(
     title: string;
     excerpt: string;
     slug: string;
-    image: string;
+    imageBase: string;
     publishedAt: string;
-    updatedAt: string;
+    updatedAt?: string;
   },
   locale: Locale
 ) {
-  const url = buildLocaleUrl(locale, `artikel/${article.slug}`);
-  return {
+  const segment = locale === 'id' ? 'artikel' : 'articles';
+  const url = buildLocaleUrl(locale, `${segment}/${article.slug}`);
+  const node: Record<string, unknown> = {
     '@type': 'Article',
     headline: article.title,
     description: article.excerpt,
-    image: [`${SITE_URL}${article.image}`],
+    image: [`${SITE_URL}${article.imageBase}.webp`],
     datePublished: article.publishedAt,
-    dateModified: article.updatedAt,
     inLanguage: locale === 'id' ? 'id-ID' : 'en',
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -154,12 +147,16 @@ export function buildArticleSchema(
     author: {
       '@type': 'Organization',
       name: 'TaniBeras.com',
-      url: SITE_URL,
+      url: `${SITE_URL}${getPagePath(locale, 'home')}`,
     },
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
   };
+  if (article.updatedAt) {
+    node.dateModified = article.updatedAt;
+  }
+  return node;
 }
 
 export function buildSchemaGraph(nodes: Record<string, unknown>[]) {

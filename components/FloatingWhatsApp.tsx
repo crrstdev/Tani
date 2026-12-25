@@ -6,38 +6,25 @@ import { businessConfig } from '@/businessConfig';
 import { buildWhatsAppUrl } from '@/lib/order';
 import { useLocaleContext } from './LocaleContext';
 
-interface FloatingWhatsAppProps {
-  onOpenOrderModal: () => void;
-}
-
-export function FloatingWhatsApp({ onOpenOrderModal }: FloatingWhatsAppProps) {
+export function FloatingWhatsApp() {
   const { dict } = useLocaleContext();
-  const waDirectUrl = buildWhatsAppUrl(
+  const waUrl = buildWhatsAppUrl(
     businessConfig.whatsapp.internationalNumber,
-    dict.whatsapp.adminGreeting
+    dict.whatsapp.defaultInquiry
   );
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex items-center gap-2">
-      <button
-        type="button"
-        onClick={onOpenOrderModal}
-        aria-label={dict.floating.askPriceAria}
-        className="hidden sm:inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white text-[#173D2B] border border-[#171D18]/12 shadow-lg hover:bg-[#F6F5EF] text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8B43]"
-      >
-        <span>{dict.floating.askPriceLabel}</span>
-      </button>
-
-      <a
-        href={waDirectUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={dict.floating.waAria}
-        className="inline-flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full bg-[#4D8B43] hover:bg-[#3f7537] text-white shadow-xl shadow-[#173D2B]/25 text-sm font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173D2B]"
-      >
-        <MessageCircle className="w-5 h-5" aria-hidden="true" />
-        <span className="hidden sm:inline">WhatsApp</span>
-      </a>
-    </div>
+    <a
+      href={waUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={dict.whatsapp.floatingAria}
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#1F7A3E] hover:bg-[#176130] text-white px-4 py-3 shadow-lg shadow-[#173D2B]/30 transition-transform duration-150 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8BC34A]"
+    >
+      <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+      <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">
+        {dict.whatsapp.floatingLabel}
+      </span>
+    </a>
   );
 }

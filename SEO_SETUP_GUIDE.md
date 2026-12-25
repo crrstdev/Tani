@@ -1,69 +1,71 @@
-# Panduan Konfigurasi Google Search Console & Google Business Profile — TaniBeras.com
+# Panduan Google Search Console & Indexing — TaniBeras.com
 
-> Catatan penting: Website **belum otomatis terindeks** sebelum domain utama (`https://taniberas.com`) aktif, diverifikasi di Google Search Console, dan `sitemap.xml` disubmit. Tidak ada jaminan peringkat #1 otomatis — fokus utama adalah kualitas konten, crawlability, relevansi lokal Malang, dan pengalaman pengguna.
+Panduan ini disiapkan untuk memverifikasi, memantau, dan membantu Google merayapi website multi-page bilingual **TaniBeras.com** (`taniberas.com`).
+Catatan: favicon, metadata, sitemap, dan konten terstruktur membantu keterbacaan mesin pencari, tetapi proses indexing dan posisi peringkat sepenuhnya mengikuti kebijakan serta sistem Google. Jangan menganggap halaman sudah terindeks sebelum diverifikasi di Google Search Console.
 
-## A. Langkah Setup Google Search Console (GSC)
+## 1. Verifikasi Domain `taniberas.com`
+1. Buka **Google Search Console** dan pilih **Add property**.
+2. Pilih tipe **Domain** lalu masukkan `taniberas.com` (tanpa `https://` atau `www`).
+3. Salin record **DNS TXT** yang diberikan oleh Google.
 
-1. **Tambahkan Domain Property `taniberas.com`**
-   - Buka [Google Search Console](https://search.google.com/search-console).
-   - Pilih **Domain** → masukkan `taniberas.com` (tanpa `https://` dan tanpa `www`).
+## 2. Tambahkan DNS TXT Record
+1. Masuk ke panel DNS domain `taniberas.com` (registrar atau Cloudflare).
+2. Tambahkan record baru:
+   - **Type**: `TXT`
+   - **Name / Host**: `@`
+   - **Value**: tempel string `google-site-verification=...` dari Search Console
+3. Simpan perubahan, tunggu propagasi DNS, lalu klik **Verify** di Google Search Console.
 
-2. **Verifikasi Kepemilikan via DNS TXT Record**
-   - Salin record `google-site-verification=...` yang diberikan GSC.
-   - Masuk ke panel DNS domain Anda (Cloudflare, Niagahoster, DomaiNesia, dll.).
-   - Tambahkan record baru:
-     - **Type**: `TXT`
-     - **Name / Host**: `@`
-     - **Value**: kode `google-site-verification=...`
-   - Tunggu propagasi DNS (biasanya beberapa menit hingga 24 jam), lalu klik **Verify** di GSC.
+## 3. Submit `sitemap.xml`
+1. Pastikan variabel environment produksi menggunakan `APP_URL=https://taniberas.com`.
+2. Di menu **Sitemaps** pada Search Console, masukkan `sitemap.xml` (`https://taniberas.com/sitemap.xml`) lalu klik **Submit**.
+3. Sitemap mencakup seluruh **26 URL kanonis**:
+   - Indonesia (`/id`): beranda, `/id/tentang-kami`, `/id/produk`, `/id/harga-beras`, `/id/pertanian`, `/id/artikel`, 6 artikel detail, `/id/kontak`.
+   - English (`/en`): home, `/en/about-us`, `/en/products`, `/en/rice-prices`, `/en/agriculture`, `/en/articles`, 6 article details, `/en/contact`.
 
-3. **Submit `sitemap.xml`**
-   - Setelah terverifikasi, buka menu **Sitemaps** di panel kiri.
-   - Masukkan `sitemap.xml` → klik **Submit**.
-   - Pastikan status berubah menjadi **Success** dan URL berikut terbaca:
-     - `/id`, `/en`
-     - `/id/produk`, `/en/produk`
-     - `/id/tentang-kami`, `/en/tentang-kami`
-     - `/id/kontak`, `/en/kontak`
-     - `/id/artikel`, `/en/artikel`
-     - 12 URL artikel bilingual (6 ID + 6 EN)
+## 4. Periksa Homepage
+1. Gunakan fitur **URL Inspection** pada `https://taniberas.com/id` dan `https://taniberas.com/en`.
+2. Pastikan status fetch berhasil, canonical mengarah ke URL sendiri, dan HTML utama (judul, H1, link navigasi) terbaca.
 
-4. **Periksa URL Homepage (URL Inspection)**
-   - Gunakan kolom **URL Inspection** untuk mengecek `https://taniberas.com/id` dan `https://taniberas.com/en`.
-   - Pastikan muncul status HTTP 200, canonical sesuai, tidak ada `noindex`, dan mobile-friendly.
+## 5. Periksa Halaman Produk
+- Uji `https://taniberas.com/id/produk` dan `https://taniberas.com/en/products` di **URL Inspection**.
+- Pastikan hanya menampilkan **Beras Medium** dengan structured data `Product` tanpa harga estimasi yang ditandai sebagai `Offer` resmi.
 
-5. **Request Indexing untuk Halaman Utama**
-   - Klik **Request Indexing** pada:
-     - `https://taniberas.com/id`
-     - `https://taniberas.com/en`
-     - `https://taniberas.com/id/produk`
-     - `https://taniberas.com/id/artikel`
+## 6. Periksa Halaman Harga Beras
+- Uji `https://taniberas.com/id/harga-beras` dan `https://taniberas.com/en/rice-prices`.
+- Perbarui `pricePerKg` dan `priceUpdatedAt` di `businessConfig.js` setiap kali memperbarui estimasi harga.
 
-6. **Pantau Laporan Page Indexing**
-   - Cek secara berkala menu **Indexing → Pages** untuk memastikan tidak ada halaman penting yang masuk kategori *Excluded*, *Duplicate*, atau *Redirect error*.
+## 7. Request Indexing
+- Setelah pemeriksaan **URL Inspection** menunjukkan URL dapat diindeks, klik **Request Indexing** untuk halaman prioritas:
+  - `/id` dan `/en`
+  - `/id/produk` dan `/id/harga-beras`
+  - `/id/tentang-kami`, `/id/pertanian`, `/id/artikel`, `/id/kontak`
 
-7. **Validasi Rich Results & Core Web Vitals**
-   - Uji URL dengan [Google Rich Results Test](https://search.google.com/test/rich-results) untuk memastikan markup `Organization`, `WebSite`, `BreadcrumbList`, `Product` (tanpa harga estimasi sebagai Offer resmi), `FAQPage`, dan `Article` valid tanpa error.
-   - Pantau **Core Web Vitals** (LCP, INP, CLS) untuk mobile dan desktop di GSC.
+## 8. Periksa Laporan Indexing
+- Pantau menu **Indexing → Pages** secara berkala.
+- Pastikan tidak ada halaman penting yang masuk kategori `Excluded by noindex`, `Duplicate canonical`, `Redirect error`, atau `Not found (404)`.
 
-8. **Pantau Performa Keyword Lokal Malang**
-   - Di menu **Performance → Search results**, pantau impressions, clicks, CTR, dan posisi rata-rata untuk keyword target seperti:
-     - `jual beras Malang`, `toko beras Malang`, `beras murah Malang`, `supplier beras Malang`, `harga beras Malang`, `jual beras 5 kg Malang`, `jual beras 10 kg Malang`.
+## 9. Periksa Core Web Vitals
+- Buka menu **Experience → Core Web Vitals** (Mobile dan Desktop).
+- Website sudah menggunakan aset `.avif`/`.webp`, ukuran gambar eksplisit (`width`/`height`), lazy loading untuk gambar di bawah lipatan, dan header cache aset statis.
 
----
+## 10. Pantau Keyword Melalui Performance Report
+- Buka menu **Performance → Search results** dan pantau query non-merek wilayah Malang, seperti:
+  - `beras murah malang`
+  - `toko beras murah malang`
+  - `jual beras medium malang`
+  - `harga beras medium malang`
+  - `supplier beras malang`
+- Perbarui artikel dan halaman edukasi berdasarkan pertanyaan nyata yang muncul di laporan Search Console.
 
-## B. Rekomendasi Google Business Profile (Service-Area Business)
-
-Jika TaniBeras memenuhi persyaratan bisnis Google (memiliki operasional aktif dan melayani pelanggan secara langsung di area Malang):
-
-- **Pilih jenis: Service-Area Business (Bisnis Area Layanan)** apabila tidak menerima kunjungan walk-in pelanggan di alamat kantor fisik.
-- **Jangan membuat pin alamat kantor palsu** atau mencantumkan alamat yang tidak dapat diverifikasi oleh Google.
-- Tetapkan **Area Layanan**:
-  - `Kota Malang, Jawa Timur`
-  - `Kabupaten Malang, Jawa Timur`
-- Gunakan informasi konsisten dengan website:
-  - Nama bisnis: `TaniBeras`
-  - Nomor WhatsApp / Telepon resmi: `+62 851-9086-1712`
-  - Website: `https://taniberas.com/id`
-  - Kategori utama: *Rice Wholesaler* / *Grocery Delivery Service* (sesuaikan dengan operasional aktual).
-- Lengkapi profil hanya dengan **data asli**: foto produk asli, foto kemasan 5 kg / 10 kg asli, dan jam layanan aktual saat sudah ditetapkan.
+## Checklist Pra-Publikasi
+- [x] Favicon SVG, ICO (16/32/48), PNG (32/48/180/192/512), dan `site.webmanifest` aktif
+- [x] Gambar Open Graph & Twitter Card 1200×630 tersedia (`/images/og-taniberas.png`, `/images/og-taniberas-en.png`)
+- [x] Multi-page penuh dengan URL terpisah (tanpa anchor `#` sebagai pengganti halaman)
+- [x] Hanya satu produk: **Beras Medium**
+- [x] Email lama `hallo@taniberas.com` sudah dihapus dari seluruh website
+- [x] Wilayah layanan hanya **Kota Malang dan Kabupaten Malang**
+- [x] WhatsApp resmi `6285190861712` (`085190861712`)
+- [x] Redirect permanen (308) untuk slug lama berbahasa Indonesia di bawah `/en/...`
+- [ ] Set `APP_URL=https://taniberas.com` pada server produksi / HomeDroid
+- [ ] Set `PORT=3001` pada HomeDroid agar tidak bentrok dengan console di port `3000`

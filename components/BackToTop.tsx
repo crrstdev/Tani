@@ -56,8 +56,8 @@ export function BackToTop() {
       <button
         type="button"
         onClick={handleScrollToTop}
-        aria-label={dict.floating.backToTopAria}
-        title={dict.floating.backToTopTitle}
+        aria-label={dict.backToTopAria}
+        title={dict.backToTopAria}
         tabIndex={visible ? 0 : -1}
         aria-hidden={!visible}
         className="group relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/95 backdrop-blur-md text-[#173D2B] border border-[#171D18]/12 shadow-lg shadow-[#173D2B]/15 hover:bg-[#173D2B] hover:text-white transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8B43]"

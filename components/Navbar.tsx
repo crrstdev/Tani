@@ -2,40 +2,38 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Menu, Search, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import { getPagePath, type PageKey } from '@/lib/i18n';
+import { businessConfig } from '@/businessConfig';
+import { buildWhatsAppUrl } from '@/lib/order';
 import { TaniBerasLogo } from './TaniBerasLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLocaleContext } from './LocaleContext';
 
 interface NavbarProps {
-  onOpenSearch: () => void;
-  onOpenOrderModal: () => void;
-  isHomePage?: boolean;
+  activePage: PageKey;
+  onHero?: boolean;
 }
 
-export function Navbar({
-  onOpenSearch,
-  onOpenOrderModal,
-  isHomePage = true,
-}: NavbarProps) {
+export function Navbar({ activePage, onHero = false }: NavbarProps) {
   const { locale, dict } = useLocaleContext();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const navLinks = [
-    { label: dict.nav.home, href: `/${locale}` },
-    {
-      label: dict.nav.about,
-      href: isHomePage ? '#tentang-kami' : `/${locale}/tentang-kami`,
-    },
-    { label: dict.nav.products, href: `/${locale}/produk` },
-    {
-      label: dict.nav.farming,
-      href: isHomePage ? '#pertanian' : `/${locale}#pertanian`,
-    },
-    { label: dict.nav.articles, href: `/${locale}/artikel` },
-    { label: dict.nav.contact, href: `/${locale}/kontak` },
+  const navItems: { key: PageKey; label: string }[] = [
+    { key: 'home', label: dict.nav.home },
+    { key: 'about', label: dict.nav.about },
+    { key: 'products', label: dict.nav.products },
+    { key: 'prices', label: dict.nav.prices },
+    { key: 'agriculture', label: dict.nav.agriculture },
+    { key: 'articles', label: dict.nav.articles },
+    { key: 'contact', label: dict.nav.contact },
   ];
+
+  const waUrl = buildWhatsAppUrl(
+    businessConfig.whatsapp.internationalNumber,
+    dict.whatsapp.defaultInquiry
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,68 +44,65 @@ export function Navbar({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const capsuleStyle =
+    onHero && !scrolled
+      ? 'bg-white/90 backdrop-blur-md shadow-lg shadow-black/15 border border-white/60'
+      : 'bg-white/96 backdrop-blur-md shadow-md shadow-[#171D18]/8 border border-[#171D18]/8';
+
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-200 ${
-        scrolled ? 'pt-3 px-4 sm:px-6' : 'pt-4 sm:pt-6 px-4 sm:px-6'
-      }`}
-    >
+    <header className="fixed top-0 inset-x-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6 transition-all duration-200">
       <div className="max-w-7xl mx-auto">
         <div
-          className={`flex items-center justify-between gap-3 lg:gap-6 rounded-full px-4 sm:px-6 py-2.5 transition-all duration-200 ${
-            scrolled
-              ? 'bg-white/95 backdrop-blur-md shadow-lg shadow-[#171D18]/10 border border-[#171D18]/8'
-              : 'bg-white/92 backdrop-blur-md shadow-md shadow-black/10'
-          }`}
+          className={`flex items-center justify-between gap-2 lg:gap-4 rounded-full px-4 sm:px-5 py-2 transition-all duration-200 ${capsuleStyle}`}
         >
-          {/* Zone 1: Brand Mark */}
+          {/* Brand Logo */}
           <Link
-            href={`/${locale}`}
+            href={getPagePath(locale, 'home')}
             aria-label={dict.nav.brandHomeAria}
             className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8B43] rounded-full shrink-0"
           >
             <TaniBerasLogo variant="dark" />
           </Link>
 
-          {/* Zone 2: Single-line Navigation */}
+          {/* Desktop Navigation — Every item routes to its own dedicated page */}
           <nav
             aria-label={dict.nav.mainNavAria}
-            className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#171D18]/80"
+            className="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#171D18]/80"
           >
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#173D2B] transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#4D8B43] after:transition-all hover:after:w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8B43] rounded"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activePage === item.key;
+              return (
+                <Link
+                  key={item.key}
+                  href={getPagePath(locale, item.key)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8B43] rounded ${
+                    isActive
+                      ? 'text-[#173D2B] font-semibold after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#4D8B43]'
+                      : 'hover:text-[#173D2B] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#4D8B43] after:transition-all hover:after:w-full'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Zone 3: Language Selector + Search + Primary CTA */}
+          {/* Right Controls: Language Switcher + Primary WhatsApp CTA + Mobile Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <LanguageSwitcher variant="desktop" />
 
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              aria-label={dict.nav.searchAria}
-              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-[#171D18]/80 hover:text-[#173D2B] hover:bg-[#F6F5EF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8B43]"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenOrderModal}
-              className="hidden sm:inline-flex items-center gap-2.5 pl-4 pr-2 py-2 rounded-full bg-[#4D8B43] hover:bg-[#3f7537] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173D2B]"
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#4D8B43] hover:bg-[#3f7537] text-white text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173D2B]"
             >
               <span>{dict.nav.orderCta}</span>
               <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white text-[#173D2B]">
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
-            </button>
+            </a>
 
             <button
               type="button"
@@ -123,40 +118,49 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Mobile Drawer Menu */}
+        {/* Mobile Drawer */}
         {mobileOpen && (
           <nav
             aria-label={dict.nav.mobileNavAria}
             className="lg:hidden mt-2 rounded-2xl bg-white/98 backdrop-blur-md border border-[#171D18]/10 shadow-xl p-4"
           >
             <div className="flex flex-col gap-1">
-              {navLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3 rounded-xl text-sm font-medium text-[#171D18] hover:bg-[#F6F5EF] hover:text-[#173D2B] transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                const isActive = activePage === item.key;
+                return (
+                  <Link
+                    key={item.key}
+                    href={getPagePath(locale, item.key)}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`px-4 py-2.5 rounded-xl text-sm transition-colors ${
+                      isActive
+                        ? 'bg-[#EEF4EC] text-[#173D2B] font-semibold'
+                        : 'font-medium text-[#171D18] hover:bg-[#F6F5EF] hover:text-[#173D2B]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
 
-              <LanguageSwitcher
-                variant="mobile"
-                onSelect={() => setMobileOpen(false)}
-              />
+              <div className="pt-2 mt-2 border-t border-[#171D18]/8">
+                <LanguageSwitcher
+                  variant="mobile"
+                  onSelect={() => setMobileOpen(false)}
+                />
+              </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenOrderModal();
-                }}
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
                 className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#4D8B43] hover:bg-[#3f7537] text-white text-sm font-semibold transition-colors"
               >
                 <span>{dict.nav.orderCta}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
           </nav>
         )}

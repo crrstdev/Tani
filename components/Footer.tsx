@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import { businessConfig } from '@/businessConfig';
+import { getPagePath } from '@/lib/i18n';
 import { buildWhatsAppUrl } from '@/lib/order';
 import { TaniBerasLogo } from './TaniBerasLogo';
 import { useLocaleContext } from './LocaleContext';
@@ -12,25 +13,24 @@ export function Footer() {
   const { locale, dict, idPath, enPath } = useLocaleContext();
   const waUrl = buildWhatsAppUrl(
     businessConfig.whatsapp.internationalNumber,
-    dict.whatsapp.orderGreeting
-  );
-  const waAdminUrl = buildWhatsAppUrl(
-    businessConfig.whatsapp.internationalNumber,
-    dict.whatsapp.adminGreeting
+    dict.whatsapp.defaultInquiry
   );
 
   return (
     <footer className="bg-[#173D2B] text-white border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <Link href={`/${locale}`} aria-label={dict.nav.brandHomeAria}>
+            <Link
+              href={getPagePath(locale, 'home')}
+              aria-label={dict.nav.brandHomeAria}
+            >
               <TaniBerasLogo variant="light" />
             </Link>
             <p className="mt-4 text-sm text-white/75 leading-relaxed max-w-sm">
               {dict.footer.summary}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5">
               <a
                 href={waUrl}
                 target="_blank"
@@ -49,8 +49,11 @@ export function Footer() {
                   locale === 'id' ? 'text-[#8BC34A] font-semibold' : ''
                 }`}
               >
-                🇮🇩 Bahasa Indonesia
+                Bahasa Indonesia
               </Link>
+              <span aria-hidden="true" className="text-white/30">
+                ·
+              </span>
               <Link
                 href={enPath}
                 hrefLang="en"
@@ -58,19 +61,19 @@ export function Footer() {
                   locale === 'en' ? 'text-[#8BC34A] font-semibold' : ''
                 }`}
               >
-                🇬🇧 English
+                English
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold text-white">
               {dict.footer.pagesTitle}
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
-                  href={`/${locale}`}
+                  href={getPagePath(locale, 'home')}
                   className="hover:text-[#8BC34A] transition-colors"
                 >
                   {dict.nav.home}
@@ -78,84 +81,79 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/tentang-kami`}
+                  href={getPagePath(locale, 'about')}
                   className="hover:text-[#8BC34A] transition-colors"
                 >
-                  {dict.footer.aboutLink}
+                  {dict.nav.about}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/produk`}
+                  href={getPagePath(locale, 'products')}
                   className="hover:text-[#8BC34A] transition-colors"
                 >
-                  {dict.footer.productsLink}
+                  {dict.nav.products}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/artikel`}
+                  href={getPagePath(locale, 'prices')}
                   className="hover:text-[#8BC34A] transition-colors"
                 >
-                  {dict.footer.articlesLink}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/kontak`}
-                  className="hover:text-[#8BC34A] transition-colors"
-                >
-                  {dict.footer.contactLink}
+                  {dict.nav.prices}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold text-white">
-              {dict.footer.categoriesTitle}
-            </h3>
+            <h2 className="text-sm font-semibold text-white">
+              {dict.footer.infoTitle}
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
-                  href={`/${locale}/produk`}
+                  href={getPagePath(locale, 'agriculture')}
                   className="hover:text-[#8BC34A] transition-colors"
                 >
-                  {dict.catalog.filterMedium}
+                  {dict.nav.agriculture}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/produk`}
+                  href={getPagePath(locale, 'articles')}
                   className="hover:text-[#8BC34A] transition-colors"
                 >
-                  {dict.catalog.filterSuper}
+                  {dict.nav.articles}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}#toko-beras-malang`}
+                  href={getPagePath(locale, 'contact')}
                   className="hover:text-[#8BC34A] transition-colors"
                 >
-                  {dict.footer.areaMalangLink}
+                  {dict.nav.contact}
                 </Link>
+              </li>
+              <li className="text-xs text-white/60 pt-1">
+                {dict.footer.disclaimerShort}
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold text-white">
               {dict.footer.contactTitle}
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <a
-                  href={waAdminUrl}
+                  href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#8BC34A] transition-colors font-mono tabular-nums font-semibold text-white"
                 >
-                  WhatsApp: {businessConfig.whatsapp.displayNumber}
+                  WhatsApp: {businessConfig.whatsapp.localNumber}
                 </a>
               </li>
               <li>{businessConfig.serviceArea.shortLocation}</li>
@@ -167,7 +165,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <div className="mt-10 pt-6 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
           <p>
             &copy; {new Date().getFullYear()} TaniBeras.com.{' '}
             {dict.footer.rightsText}

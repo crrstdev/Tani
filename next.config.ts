@@ -11,22 +11,25 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   images: {
-    // Pre-optimized assets in public/images prevent runtime sharp CPU/RAM spikes in containers
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
+    remotePatterns: [],
   },
   output: 'standalone',
   experimental: {
     isrFlushToDisk: false,
   },
   transpilePackages: ['motion'],
+  async redirects() {
+    return [
+      { source: '/en/tentang-kami', destination: '/en/about-us', permanent: true },
+      { source: '/en/produk', destination: '/en/products', permanent: true },
+      { source: '/en/harga-beras', destination: '/en/rice-prices', permanent: true },
+      { source: '/en/pertanian', destination: '/en/agriculture', permanent: true },
+      { source: '/en/artikel', destination: '/en/articles', permanent: true },
+      { source: '/en/artikel/:slug', destination: '/en/articles/:slug', permanent: true },
+      { source: '/en/kontak', destination: '/en/contact', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
@@ -67,7 +70,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/(favicon.ico|favicon.svg|favicon-32x32.png|favicon-48x48.png|apple-touch-icon.png|android-chrome-192x192.png|android-chrome-512x512.png|site.webmanifest)',
+        source:
+          '/(favicon.ico|favicon.svg|favicon-32x32.png|favicon-48x48.png|apple-touch-icon.png|android-chrome-192x192.png|android-chrome-512x512.png|site.webmanifest)',
         headers: [
           {
             key: 'Cache-Control',

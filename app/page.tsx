@@ -1,12 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { TaniBerasApp } from '@/components/TaniBerasApp';
-import { buildAlternates, SITE_URL } from '@/lib/i18n';
+import { HomePageView } from '@/components/HomePageView';
+import { buildPageAlternates, buildPageUrl } from '@/lib/i18n';
 import { getDictionary } from '@/data/translations';
 import {
-  buildFaqSchema,
+  buildMediumRiceProductSchema,
   buildOrganizationSchema,
-  buildProductsSchema,
   buildSchemaGraph,
   buildWebSiteSchema,
 } from '@/lib/seo';
@@ -17,30 +16,25 @@ export const metadata: Metadata = {
   title: dict.meta.homeTitle,
   description: dict.meta.homeDescription,
   keywords: [
-    'jual beras Malang',
     'beras murah Malang',
+    'toko beras murah Malang',
+    'jual beras Malang',
     'toko beras Malang',
-    'toko beras murah',
-    'jual beras murah',
-    'supplier beras Malang',
-    'harga beras Malang',
-    'beras berkualitas Malang',
-    'toko beras terdekat Malang',
-    'distributor beras Malang',
-    'beras premium Malang',
-    'jual beras 5 kg Malang',
-    'jual beras 10 kg Malang',
+    'harga beras medium Malang',
     'beras medium Malang',
-    'toko beras online Malang',
+    'jual beras medium Malang',
+    'supplier beras Malang',
+    'harga beras hari ini Malang',
   ],
-  alternates: buildAlternates('id'),
+  alternates: buildPageAlternates('id', 'home'),
   openGraph: {
     title: dict.meta.homeTitle,
     description: dict.meta.homeDescription,
     type: 'website',
     locale: 'id_ID',
+    alternateLocale: ['en_US'],
     siteName: 'TaniBeras.com',
-    url: `${SITE_URL}/id`,
+    url: buildPageUrl('id', 'home'),
     images: [
       {
         url: '/images/og-taniberas.png',
@@ -58,12 +52,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default function RootHomePage() {
   const jsonLd = buildSchemaGraph([
     buildOrganizationSchema('id'),
     buildWebSiteSchema('id'),
-    buildProductsSchema('id'),
-    buildFaqSchema('id'),
+    buildMediumRiceProductSchema('id'),
   ]);
 
   return (
@@ -72,7 +65,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <TaniBerasApp locale="id" />
+      <HomePageView locale="id" />
     </>
   );
 }
